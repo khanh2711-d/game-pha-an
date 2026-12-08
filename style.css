@@ -12,6 +12,80 @@ button.card-art{padding:0;border-radius:0;appearance:none;text-align:left;color:
 
 .required-doc-button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:0 18px 9px;padding:11px 12px;width:calc(100% - 36px);border:1px solid #9e5548;background:#f0e8db;color:#8e3b32;text-align:left;font:8px var(--mono);letter-spacing:.45px;cursor:pointer}.required-doc-button span{font:600 11px/1.35 var(--sans);letter-spacing:0;color:#35352e}.required-doc-button:hover{background:#e7d7c8;border-color:#8e3b32}
 
+.case-switch{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #655c4c;background:#20211d;color:#e9e1d2;text-decoration:none;white-space:nowrap;font:8px var(--mono);letter-spacing:.6px}.case-switch:hover{border-color:#c35b4d;color:#fff}.case-switch b{color:#d77668}
+
 
 .source-citation{display:block;color:#665849;font-size:10px;line-height:1.5;padding:2px 0}
+
+/* Keep the mission controls reachable on short screens and long questions. */
+.mission-drawer{overflow:hidden}
+.mission-header{flex:none}
+#mission-content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#b2a795 #e7e1d4;scrollbar-width:thin}
+.hint-area,.report-button{flex:none}
+@media (min-width:761px) and (max-width:900px){.investigation{grid-template-columns:175px minmax(260px,1fr) 270px}.file-drawer{padding-left:11px;padding-right:11px}.question h2{font-size:15px}.answer-option{font-size:9px}}
+
+/* Mobile layout: keep navigation and complete dossiers readable on narrow screens. */
+@media(max-width:760px){
+ html,body{width:100%;min-height:100%;height:auto;overflow-x:hidden;overflow-y:auto}
+ .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:22px 22px;height:auto;min-height:56px;padding:6px 9px;gap:4px 7px}
+ .agency{grid-column:1;grid-row:1;max-width:none;font-size:7px;line-height:1.15;align-self:end}
+ .agency span{display:none}
+ .case-title{grid-column:1;grid-row:2;margin:0;text-align:left;font-size:9px;letter-spacing:1px;align-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .case-switch{grid-column:2;grid-row:1/3;align-self:center;justify-self:center;padding:7px 6px;font-size:7px}
+ .score-box{grid-column:3;grid-row:1;border:0;padding:0;gap:4px;justify-self:end}
+ .score-box span{font-size:6px}
+ .score-box b{font-size:15px;min-width:27px}
+ .settings{grid-column:3;grid-row:2;width:23px;height:23px;justify-self:end;align-self:center}
+ .stage-bar{padding:0 5px;gap:0;justify-content:space-between}
+ .stage{flex:1;min-width:0;justify-content:center;gap:5px;font-size:7px}
+ .stage-note{display:none}
+ .investigation{width:100%;height:auto;min-height:calc(100dvh - 99px);display:flex;flex-direction:column}
+ .mission-drawer{order:1;min-height:0;max-height:none;overflow:visible;padding-bottom:0}
+ #mission-content{flex:none;overflow:visible;max-height:none;padding-bottom:10px}
+ .mission-header{padding:14px 15px 10px}
+ .mission-status{padding:10px 15px 0}
+ .mission-score{padding:9px 15px 8px}
+ .mission-task{margin:10px 12px 8px;padding:10px}
+ .question{padding:3px 13px 0}
+ .question h2{font-size:18px;line-height:1.45}
+ .answer-option{min-height:44px;padding:8px;font-size:12px;line-height:1.45}
+ .mission-instruction{margin:10px 14px 8px;font-size:9px}
+ .required-doc-button{width:calc(100% - 26px);margin:0 13px 9px}
+ .submit-answer{width:calc(100% - 26px);height:46px;margin:0 13px;font-size:9px}
+ .hint-area{margin:13px 14px 10px;padding-top:10px}
+ .hint-area p{font-size:9px}
+ .report-button{height:46px;width:100%}
+ .board-area{order:2;width:100%;height:55dvh;min-height:330px;max-height:520px;flex:none}
+ .board-toolbar{height:auto;min-height:52px;padding:6px 8px;gap:6px}
+ .board-tip{font-size:7px;line-height:1.3}
+ .zoom-controls{gap:3px}
+ .zoom-controls button{min-width:27px;height:29px}
+ .board-viewport{min-height:0;touch-action:pan-x pan-y}
+ .file-drawer{order:3;width:100%;max-height:none;min-height:300px;overflow:visible;border-right:0;border-top:1px solid #444;padding:18px 14px}
+ .drawer-foot{margin-top:20px;padding-bottom:8px}
+ .document-modal{place-items:stretch;overflow:hidden}
+ .document-sheet{width:100%;height:100dvh;max-height:100dvh;padding:16px 17px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+ .sheet-heading{padding:16px 0 12px}
+ .sheet-heading h2{font-size:25px;line-height:1.2}
+ .sheet-heading>span{font-size:7px;line-height:1.5}
+ .sheet-body{font-size:13px;line-height:1.75}
+ .sheet-body .document-lead{font-size:18px;line-height:1.6}
+ .doc-figure{margin:2px 0 12px}
+ .doc-figure svg{max-height:160px}
+ .historical-photo img{max-height:210px}
+ .sheet-actions{position:sticky;bottom:-1px;background:#eee9de;padding:10px 0 max(8px,env(safe-area-inset-bottom))}
+ .sheet-add{min-height:44px;font-size:9px}
+ .help-overlay{padding:12px;overflow:auto}
+ .help-card{width:100%;max-width:470px;max-height:calc(100dvh - 24px);overflow:auto;padding:26px 20px}
+ .help-card ol{font-size:13px}
+ .toast{max-width:calc(100vw - 24px);white-space:normal;text-align:center;line-height:1.45}
+}
+@media(max-width:420px){
+ .agency{font-size:6px;letter-spacing:.4px}
+ .case-title{font-size:8px;letter-spacing:.6px}
+ .case-switch{max-width:112px;white-space:normal;line-height:1.25;text-align:center}
+ .zoom-controls span{display:none}
+ .board-toolbar>div:first-child{max-width:43%}
+ .sin-grid{grid-template-columns:1fr}
+}
 
